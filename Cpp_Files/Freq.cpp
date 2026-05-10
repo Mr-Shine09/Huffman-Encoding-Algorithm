@@ -1,4 +1,4 @@
-#include "Freq.h"
+#include "../Header_Files/Freq.h"
 
 // Description:
 //    Default constructor.
