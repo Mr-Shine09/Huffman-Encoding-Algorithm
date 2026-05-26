@@ -31,12 +31,11 @@ public:
 
     // Description:
     //    Constructor declaration for creating an internal node later.
-    //    Not used yet today.
     TreeNode(int freq, TreeNode* leftChild, TreeNode* rightChild);
 
     // Description:
     //    Checks whether this node is a leaf.
     bool isLeaf() const;
-};
+
 
 #endif

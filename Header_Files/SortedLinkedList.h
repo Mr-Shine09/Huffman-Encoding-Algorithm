@@ -48,6 +48,12 @@ public:
     void insertSorted(TreeNode* treeRoot);
 
     // Description:
+    //    Removes and returns the first TreeNode* from the list.
+    //    The caller owns the returned pointer.
+    //    Returns nullptr if the list is empty.
+    TreeNode* removeFront();
+
+    // Description:
     //    Prints the sorted linked list.
     void printList() const;
 };

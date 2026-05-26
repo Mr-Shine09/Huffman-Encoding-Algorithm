@@ -41,7 +41,7 @@ TreeNode::TreeNode(int freq, TreeNode* leftChild, TreeNode* rightChild) {
     right = rightChild;
 }
 
-// Description:
+// Description: isLeaf
 //    Checks if this TreeNode is a leaf.
 //    A leaf has no left or right child.
 // Parameters:
@@ -51,3 +51,4 @@ TreeNode::TreeNode(int freq, TreeNode* leftChild, TreeNode* rightChild) {
 bool TreeNode::isLeaf() const {
     return left == nullptr && right == nullptr;
 }
+

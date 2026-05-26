@@ -126,6 +126,24 @@ void SortedLinkedList::insertSorted(TreeNode* treeRoot) {
 }
 
 // Description:
+    //    Removes and returns the first TreeNode* from the list.
+    //    Front TreeNode is a root.
+    //    The caller owns the returned pointer.
+    //    Returns nullptr if the list is empty.
+TreeNode* SortedLinkedList::removeFront(){
+    if (head == nullptr){ 
+        return nullptr;
+    }
+    ListNode* pCur = head;
+    TreeNode* root = pCur->treeRoot; 
+    head = pCur->next;
+    delete pCur;
+
+    //reduce count
+    count--;
+    return root;
+}
+// Description:
 //    Prints the sorted linked list of binary tree roots.
 // Parameters:
 //    None.

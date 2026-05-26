@@ -19,6 +19,93 @@ using namespace std;
 MenuApp::MenuApp() {
     originalText = "";
     dataLoaded = false;
+    huffmanRoot = nullptr;
+    treeBuilt = false; 
+}
+
+//Description:
+//      Destructor
+// Paramater: None; Returns: None;
+MenuApp::~MenuApp() {
+    destroyTree(huffmanRoot);
+}
+
+// Description:
+//      Destroy or Free the tree (private function)
+// Parameters: TreeNodes* node; Returns: None
+void MenuApp::destroyTree(TreeNode* node){
+    //Check for edge case
+    if (node) return;
+    //Traverse to delete using Recursive
+    destroyTree(node->left);
+    destroyTree(node->right);
+    delete node;
+}
+
+//Description:
+//      Build Huffman Tree
+// Parameters: None; Return: None;
+void MenuApp::buildHuffmanTree(){
+    //Check if input has been process
+    if (!dataLoaded) {
+        cout << "Please enter or read data first. " << endl;
+        return;
+    }
+    //Free any current memory
+    destroyTree(huffmanRoot);
+    huffmanRoot = nullptr;
+    treeBuilt = false; 
+
+    //Rebuild the sorted leaf from the hash table
+    treeList.clear();
+    vector<Freq> freqList = hashTable.getFrequencyList(); //get freqList
+    Freq item;
+    for (Freq item : freqList){
+        treeList.insertSorted(new TreeNode(item));
+    }
+
+    //Merge loop: take out the two smallest and combine then reinsert.
+    while (treeList.size() > 1) {
+        TreeNode* left = treeList.removeFront();
+        TreeNode* right = treeList.removeFront();
+        int combined = left->data.frequency + right->data.frequency;
+        TreeNode* merged = new TreeNode(combined, left, right);
+        treeList.insertSorted(merged);
+    }
+    huffmanRoot = treeList.removeFront();
+    treeBuilt = true;
+    std::cout << "Huffman tree built sucessfully" << endl;
+}
+
+//Description: 
+//      Print the Huffman Tree
+//Parameters: None; reuturn: None
+void MenuApp::printHuffmanTree(TreeNode* node, int level) const {
+    if (node == nullptr) return;
+
+    //Print right subtree first  (recursion)
+    printHuffmantree(node->right, level + 1);
+    
+    //Print current node, indented by level
+    for (int i = 0; i < level; i++){
+        cout << "       " << endl;
+    }
+    if (node->isLeaf()){
+        char c = node->data.character;
+        if ( c == ' '){
+            cout << "[space]"
+        }
+        else if (c == '\n'){
+            cout << "[newline]";
+        }
+        else {
+            cout << " (" << node->data.frequency << ") " << endl;
+        }
+    }
+    else {
+        cout << "(*) (" << nnode->data.frequency << " )" << end;
+    }
+    printHuffmanTree(node->left, level + 1);
 }
 
 // Description:
