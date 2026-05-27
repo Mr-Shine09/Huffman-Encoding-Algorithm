@@ -53,15 +53,16 @@ void MenuApp::buildHuffmanTree(){
         cout << "Please enter or read data first. " << endl;
         return;
     }
-    //Free any current memory
+    // Free any current memory and reset Phase 2/3 state.
     destroyTree(huffmanRoot);
     huffmanRoot = nullptr;
-    treeBuilt = false; 
+    treeBuilt = false;
+    codesGenerated = false;
+    encodedText = "";
 
-    //Rebuild the sorted leaf from the hash table
+    // Rebuild the sorted leaf list from the hash table.
     treeList.clear();
-    vector<Freq> freqList = hashTable.getFrequencyList(); //get freqList
-    Freq item;
+    vector<Freq> freqList = hashTable.getFrequencyList();
     for (Freq item : freqList){
         treeList.insertSorted(new TreeNode(item));
     }
@@ -201,7 +202,14 @@ void MenuApp::buildFromText(const string& text) {
     // Step 2: Reset the hash table for new data.
     hashTable = HashTable();
 
-    // Step 3: Clear old tree/list data before building new data.
+    // Step 3: Free any previously built Huffman tree and reset all state.
+    destroyTree(huffmanRoot);
+    huffmanRoot = nullptr;
+    treeBuilt = false;
+    codesGenerated = false;
+    encodedText = "";
+
+    // Step 4: Clear old tree/list data before building new data.
     treeList.clear();
 
     // Step 4: Count character frequencies using Oak's HashTable.
@@ -331,10 +339,10 @@ void MenuApp::run() {
                 buildHuffmanTree();
             }
         }
-        //Option 7: Print Huffman Tree
+        // Option 7: Print Huffman Tree
         else if (choice == 7) {
-            if (!dataLoaded) {
-                cout << "Please enter or read data first.\n";
+            if (!treeBuilt) {
+                cout << "Please build the Huffman tree first (option 6).\n";
             } else {
                 printHuffmanTree(huffmanRoot, 0);
             }

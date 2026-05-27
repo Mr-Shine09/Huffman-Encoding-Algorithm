@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Compiled binaries
+huffman
+huffman_test
+*.o
+a.out
