@@ -49,6 +49,18 @@ public:
     // Description:
     //    Prints the character frequency table.
     void printFrequencies() const;
+
+    // Description:
+    //    Stores a Huffman code for a given character.
+    void setCode(char c, std::string code);
+
+    // Description:
+    //    Retrieves the Huffman code for a given character.
+    std::string getCode(char c) const;
+
+    // Description:
+    //    Prints the Huffman code assigned to each character.
+    void printCodes() const;
 };
 
 #endif

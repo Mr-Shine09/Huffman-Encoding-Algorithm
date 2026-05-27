@@ -98,6 +98,64 @@ vector<Freq> HashTable::getFrequencyList() const {
 }
 
 // Description:
+//    Stores a Huffman code for a given character.
+// Parameters:
+//    c    - The character to update.
+//    code - The binary code string to store.
+// Returns:
+//    None.
+void HashTable::setCode(char c, std::string code) {
+    int index = hashFunction(c);
+    if (table[index].isOccupied()) {
+        table[index].setCode(code);
+    }
+}
+
+// Description:
+//    Retrieves the Huffman code for a given character.
+// Parameters:
+//    c - The character to look up.
+// Returns:
+//    The binary code string, or "" if not found.
+std::string HashTable::getCode(char c) const {
+    int index = hashFunction(c);
+    if (table[index].isOccupied()) {
+        return table[index].getCode();
+    }
+    return "";
+}
+
+// Description:
+//    Prints the Huffman code table.
+// Parameters:
+//    None.
+// Returns:
+//    None.
+void HashTable::printCodes() const {
+    cout << "\nHuffman Code Table\n";
+    cout << "------------------\n";
+    cout << "Char\tCode\n";
+
+    for (int i = 0; i < 256; i++) {
+        if (table[i].isOccupied()) {
+            char c = table[i].getCharacter();
+
+            if (c == ' ') {
+                cout << "[space]";
+            } else if (c == '\n') {
+                cout << "[newline]";
+            } else if (c == '\t') {
+                cout << "[tab]";
+            } else {
+                cout << c;
+            }
+
+            cout << "\t" << table[i].getCode() << endl;
+        }
+    }
+}
+
+// Description:
 //    Prints the character frequency table.
 // Parameters:
 //    None.

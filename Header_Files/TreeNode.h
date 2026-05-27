@@ -37,5 +37,5 @@ public:
     //    Checks whether this node is a leaf.
     bool isLeaf() const;
 
-
+};
 #endif
