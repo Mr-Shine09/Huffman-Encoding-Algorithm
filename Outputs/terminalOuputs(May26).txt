@@ -1,0 +1,403 @@
+benn@Benns-MacBook-Pro CIS22C_HonorProject-Hons1--1 % g++ -std=c++11 -IHeader_Files main.cpp Cpp_Files/*.cpp -o huffman                    
+benn@Benns-MacBook-Pro CIS22C_HonorProject-Hons1--1 % ./huffman                                                        
+
+========== Huffman Project Menu ==========
+1. Enter text manually
+2. Read text from file
+3. Print character frequency table
+4. Print sorted linked list of tree leaves
+5. Save original text to file
+6. Build Huffman Tree
+7. Print Huffman Tree
+8. Generate Huffman Codes
+9. Encode Text
+10. Decode Text
+0. Quit
+Choose an option: 1
+Enter text: Hello This Is Our Honor Project!
+
+Data processed successfully.
+Hash table created.
+Single-node binary tree leaves created.
+Sorted linked list created.
+
+========== Huffman Project Menu ==========
+1. Enter text manually
+2. Read text from file
+3. Print character frequency table
+4. Print sorted linked list of tree leaves
+5. Save original text to file
+6. Build Huffman Tree
+7. Print Huffman Tree
+8. Generate Huffman Codes
+9. Encode Text
+10. Decode Text
+0. Quit
+Choose an option: 2
+Enter input filename: testdata.txt
+
+Data processed successfully.
+Hash table created.
+Single-node binary tree leaves created.
+Sorted linked list created.
+
+========== Huffman Project Menu ==========
+1. Enter text manually
+2. Read text from file
+3. Print character frequency table
+4. Print sorted linked list of tree leaves
+5. Save original text to file
+6. Build Huffman Tree
+7. Print Huffman Tree
+8. Generate Huffman Codes
+9. Encode Text
+10. Decode Text
+0. Quit
+Choose an option: 3
+
+Character Frequency Table
+-------------------------
+Char    Frequency
+[newline]       15
+[space] 180
+"       2
+'       2
+(       2
+)       2
+,       7
+-       3
+.       8
+/       1
+1       2
+2       2
+3       1
+4       1
+5       1
+9       1
+A       3
+C       2
+D       1
+H       7
+I       2
+M       3
+R       1
+T       4
+[       4
+]       4
+a       70
+b       19
+c       42
+d       40
+e       111
+f       36
+g       21
+h       37
+i       69
+l       39
+m       50
+n       64
+o       83
+p       25
+q       2
+r       57
+s       67
+t       66
+u       30
+v       7
+w       10
+x       1
+y       20
+
+========== Huffman Project Menu ==========
+1. Enter text manually
+2. Read text from file
+3. Print character frequency table
+4. Print sorted linked list of tree leaves
+5. Save original text to file
+6. Build Huffman Tree
+7. Print Huffman Tree
+8. Generate Huffman Codes
+9. Encode Text
+10. Decode Text
+0. Quit
+Choose an option: 4
+
+Sorted Linked List of Single-Node Binary Trees
+---------------------------------------------
+head ---> (/, 1) ---> (3, 1) ---> (4, 1) ---> (5, 1) ---> (9, 1) ---> (D, 1) ---> (R, 1) ---> (x, 1) ---> (", 2) ---> (', 2) ---> ((, 2) ---> (), 2) ---> (1, 2) ---> (2, 2) ---> (C, 2) ---> (I, 2) ---> (q, 2) ---> (-, 3) ---> (A, 3) ---> (M, 3) ---> (T, 4) ---> ([, 4) ---> (], 4) ---> (,, 7) ---> (H, 7) ---> (v, 7) ---> (., 8) ---> (w, 10) ---> (newline, 15) ---> (b, 19) ---> (y, 20) ---> (g, 21) ---> (p, 25) ---> (u, 30) ---> (f, 36) ---> (h, 37) ---> (l, 39) ---> (d, 40) ---> (c, 42) ---> (m, 50) ---> (r, 57) ---> (n, 64) ---> (t, 66) ---> (s, 67) ---> (i, 69) ---> (a, 70) ---> (o, 83) ---> (e, 111) ---> (space, 180) ---> nullptr
+
+========== Huffman Project Menu ==========
+1. Enter text manually
+2. Read text from file
+3. Print character frequency table
+4. Print sorted linked list of tree leaves
+5. Save original text to file
+6. Build Huffman Tree
+7. Print Huffman Tree
+8. Generate Huffman Codes
+9. Encode Text
+10. Decode Text
+0. Quit
+Choose an option: 5
+Enter output filename: outputTest1    
+Data saved to outputTest1
+
+========== Huffman Project Menu ==========
+1. Enter text manually
+2. Read text from file
+3. Print character frequency table
+4. Print sorted linked list of tree leaves
+5. Save original text to file
+6. Build Huffman Tree
+7. Print Huffman Tree
+8. Generate Huffman Codes
+9. Encode Text
+10. Decode Text
+0. Quit
+Choose an option: 6
+Huffman tree built sucessfully
+
+========== Huffman Project Menu ==========
+1. Enter text manually
+2. Read text from file
+3. Print character frequency table
+4. Print sorted linked list of tree leaves
+5. Save original text to file
+6. Build Huffman Tree
+7. Print Huffman Tree
+8. Generate Huffman Codes
+9. Encode Text
+10. Decode Text
+0. Quit
+Choose an option: 7
+            e (111)
+         (*) (209 )
+               m (50)
+            (*) (98 )
+                  p (25)
+               (*) (48 )
+                        , (7)
+                     (*) (13 )
+                           M (3)
+                        (*) (6 )
+                           A (3)
+                  (*) (23 )
+                     w (10)
+      (*) (389 )
+         [space] (180)
+   (*) (707 )
+               c (42)
+            (*) (83 )
+                  g (21)
+               (*) (41 )
+                  y (20)
+         (*) (166 )
+            o (83)
+      (*) (318 )
+               d (40)
+            (*) (79 )
+               l (39)
+         (*) (152 )
+               h (37)
+            (*) (73 )
+                  b (19)
+               (*) (36 )
+                           - (3)
+                        (*) (5 )
+                              x (1)
+                           (*) (2 )
+                              R (1)
+                     (*) (9 )
+                              D (1)
+                           (*) (2 )
+                              9 (1)
+                        (*) (4 )
+                              5 (1)
+                           (*) (2 )
+                              4 (1)
+                  (*) (17 )
+                              3 (1)
+                           (*) (2 )
+                              / (1)
+                        (*) (4 )
+                           q (2)
+                     (*) (8 )
+                           I (2)
+                        (*) (4 )
+                           C (2)
+(*) (1227 )
+            a (70)
+         (*) (139 )
+            i (69)
+      (*) (274 )
+               f (36)
+            (*) (68 )
+                           2 (2)
+                        (*) (4 )
+                           1 (2)
+                     (*) (8 )
+                           ) (2)
+                        (*) (4 )
+                           ( (2)
+                  (*) (16 )
+                           ' (2)
+                        (*) (4 )
+                           " (2)
+                     (*) (8 )
+                        ] (4)
+               (*) (32 )
+                        [ (4)
+                     (*) (8 )
+                        T (4)
+                  (*) (16 )
+                     . (8)
+         (*) (135 )
+            s (67)
+   (*) (520 )
+            t (66)
+         (*) (130 )
+            n (64)
+      (*) (246 )
+               u (30)
+            (*) (59 )
+                  [newline] (15)
+               (*) (29 )
+                     v (7)
+                  (*) (14 )
+                     H (7)
+         (*) (116 )
+            r (57)
+
+========== Huffman Project Menu ==========
+1. Enter text manually
+2. Read text from file
+3. Print character frequency table
+4. Print sorted linked list of tree leaves
+5. Save original text to file
+6. Build Huffman Tree
+7. Print Huffman Tree
+8. Generate Huffman Codes
+9. Encode Text
+10. Decode Text
+0. Quit
+Choose an option: 8
+
+Huffman Code Table
+------------------
+Char    Code
+[newline]       000101
+[space] 110
+"       010101010
+'       010101011
+(       010101100
+)       010101101
+,       11100011
+-       100000111
+.       0101000
+/       1000000110
+1       010101110
+2       010101111
+3       1000000111
+4       1000001000
+5       1000001001
+9       1000001010
+A       111000100
+C       100000000
+D       1000001011
+H       0001000
+I       100000001
+M       111000101
+R       1000001100
+T       01010010
+[       01010011
+]       01010100
+a       0111
+b       100001
+c       10111
+d       10011
+e       1111
+f       01011
+g       101101
+h       10001
+i       0110
+l       10010
+m       11101
+n       0010
+o       1010
+p       111001
+q       100000010
+r       0000
+s       0100
+t       0011
+u       00011
+v       0001001
+w       1110000
+x       1000001101
+y       101100
+
+========== Huffman Project Menu ==========
+1. Enter text manually
+2. Read text from file
+3. Print character frequency table
+4. Print sorted linked list of tree leaves
+5. Save original text to file
+6. Build Huffman Tree
+7. Print Huffman Tree
+8. Generate Huffman Codes
+9. Encode Text
+10. Decode Text
+0. Quit
+Choose an option: 9
+
+Encoded binary string:
+1000000010010110101111010111011110010001100111111000011001001011101101111001010111111111001110010100111100110001001011101000001110101110011011010100010110001110001111110100000101100111000111100111110000100000011010110101111101011100101101011110101001111111100110010011001111101110010111000000110110101110001110010011100001100011101100111001111111010100101100010110101110010011011011101011110010110111001000011110101101101000001101110101111010100111111110001110001011100111100110010011010111101011101111011010001010010101100110000110100111110011110010111010000011010010101001000100100101111010001001101001101110011011111010111101011101111001000011110100010001101010001001010001100101001010001111111011100100001010101111111010001001101010010110001010101101100010100110110001010110111001110010100111000000110101000001100001101000110001010110111001000001110111100011100111110101111010100111111110111001000010101011111111111100110100110100001101100110111011111011100100100110101001011110000100000011010110101111101011100101101011110101001101100010101101111000111100111001011001111001010110110100000011000111000111101000101100111111000100111111001010101110011111100111101000011011001101000001011011100010010110100111101110001000101000110000100000011010110101111101011100101101110000100010110100101111110100011111110111000001110100110011111001000011000111001111110010001111001110011110111000101100000001010100101110001111001110010100111101110010001110000110010011001001000111111001111001100010110001110001111100010101010111010000010101000001001010101111110111001011111100111110000110010101010111000100110111000101111100111000110101001111001011101000001100011100011111110100000000101000100100001100000001110111001101101010001011010100101111011100010101100010011011101000111110110000011110000011001111100110001100101001101110010101111011001101000000001010100111111010001010101001010011010101110010101000101000000101010100101000111111101010000110011111001000110011110010110000101011101110000100000011010110101111101011100100101010110100110011110010101101101000000110001110001111011101011101110010110100001111111000010010110111111100001111100111100111010011001111100001001011100000110011110000110010111110000011110010111100101011010011100011101011110101001111111100011011110000110010111111001011101000000001011111001010111101010011011000101011011100111110010010100001100001011111111100100101100111011000011010100101100101011000100000111011110001110011101001100111110101111000101110000011110111001111110000110011000101100111110010110110100101111010101101010100011001010010100011111110011110010101101101000000110001110001111011101001111110000011000010011111010011000111000101100100110001101111000011001011110001010101100001010111011100011100011111110111101000011011011101011100111111100111101110010000101010000101111000010110100100110001110110011010100000110010110000111110000001000011111100101011110110011010100101111010101011110111000110000000011110010101111111110010101100111000011110110101101100010011010101101110010111010000011011110111101111000111011100110100100010001101000011001011110001010001001011110010000111111110101001011110001110001111111001001010000110000101111111110010010110011101100001101010010010100011011100010001001100110001011010100011100011111000011011110010001100001010111001101100110111100101011110101001101100010101101110111011111001110001101010011010011100011110111011010000011111101011110101110111101101000100001010100101100111011000011010100100100110011100001111110101101111100101111000001111001010010101100110000011111110010000111101001111001000111111100111100001101000110001010110111001011111111100001111000011010000101100011010011000111000101110010110100101111010001001101011110101110111101101000101100100101100111011000011010100100100010100000010100010000001101011010111110101110010010101011010011011101111100111000110101001111010111011100101101000011111110111101011010110110101110110111100100011100101011001100110111011110011001011111110111110010001111111001111100011110010110110001010011011000101011011100111110101111010100111111110011000101100011011011101111111010010011000101111011100001100011101011000111000111110001010010000111110110000111110000110101001011110011000101110010001100111101110000111101101011011000100110100110011001011110001110001111101001111110111000011110110101101100010011010011001110000111111001001010000000111111100111100101001101010111101010100010100011000010001010111000011110001001111100001110001111001111001000111000110100001110110110001110101011100100110110111010111100100001010111111011010001010110111011101111100111000110101001101001101111001010111101010011011000101011011100100101100111011000011010100100100110010011111110010111000001110011111110010101100111000111100001000000110101101011111010111001011010111101010011011000101011011100110010011000101010001111001111001011100000111101100010011010101110010011011011101011110010000101011111101101000101011011100111100101001000010110111101011101111001000011110100010001101010001011011101111100111000110101001101001101000001111100110001111001100100110000011111110011001001111011111111001111011100000110001110001110011100000110001110001111011111001101101011111010111101010011011000101011011100101001110000001110101010011010100000110011101001011001110111101111100110000011010111110001000011111011111000001111001000010101001011000100001111111110101001100101001110000010000101010011001100101111001111101000011111001100111111000011010111101011101111001000011110100010001101010001011000000111001101101010110011001001100000111110000001000011011000001111100110101000
+
+Original size : 9816 bits
+Encoded size  : 5557 bits
+
+========== Huffman Project Menu ==========
+1. Enter text manually
+2. Read text from file
+3. Print character frequency table
+4. Print sorted linked list of tree leaves
+5. Save original text to file
+6. Build Huffman Tree
+7. Print Huffman Tree
+8. Generate Huffman Codes
+9. Encode Text
+10. Decode Text
+0. Quit
+Choose an option: 10
+
+Decoded text:
+In computer science and information theory, a Huffman code is a particular type of
+optimal prefix code that is commonly used for lossless data compression. The process of
+finding and/or using such a code proceeds by means of Huffman coding, an algorithm
+developed by David A. Huffman while he was a student at MIT, and published in the
+1952 paper "A Method for the Construction of Minimum-Redundancy Codes"[1].
+The output from Huffman's algorithm can be viewed as a variable-length code table for
+encoding a source symbol (such as a character in a file). The algorithm derives this table
+from the estimated probability or frequency of occurrence (weight) for each possible
+value of the source symbol. As in other entropy encoding methods, more common
+symbols are generally represented using fewer bits than less common symbols.
+Huffman's method can be efficiently implemented, finding a code in time linear to the
+number of input weights if these weights are sorted [2]. However, although optimal
+among methods encoding symbols separately, Huffman coding is not always optimal
+among all
+compression methods - it is replaced with arithmetic coding [3] or asymmetric numeral
+systems [4] if a better compression ratio is required.
+
+========== Huffman Project Menu ==========
+1. Enter text manually
+2. Read text from file
+3. Print character frequency table
+4. Print sorted linked list of tree leaves
+5. Save original text to file
+6. Build Huffman Tree
+7. Print Huffman Tree
+8. Generate Huffman Codes
+9. Encode Text
+10. Decode Text
+0. Quit
+Choose an option: 0
+Goodbye.
