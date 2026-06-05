@@ -340,7 +340,10 @@ void MenuApp::run() {
             if (!treeBuilt) {
                 cout << "Please load data first (option 1 or 2).\n";
             } else {
-                cout << "\nHuffman Tree (Right-Root-Left):\n";
+                cout << "\nHuffman Tree (rotated sideways: root is leftmost, right child is above, left child is below)\n";
+                cout << "  (*) = internal node (two children merged)  |  letter = leaf node\n";
+                cout << "  Indentation = depth  |  go RIGHT child -> bit 1,  go LEFT child -> bit 0\n";
+                cout << string(60, '-') << "\n";
                 printHuffmanTree(huffmanRoot, 0);
             }
         }
