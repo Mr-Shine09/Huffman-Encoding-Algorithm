@@ -77,10 +77,58 @@ void MenuApp::buildHuffmanTree(){
     }
     huffmanRoot = treeList.removeFront();
     treeBuilt = true;
-    std::cout << "Huffman tree built sucessfully" << endl;
 }
 
-//Description: 
+// Description:
+//    Converts a character to its 8-bit ASCII binary string.
+// Parameters:
+//    c - The character to convert.
+// Returns:
+//    An 8-character string of '0's and '1's.
+string MenuApp::toASCIIBinary(char c) const {
+    unsigned char uc = static_cast<unsigned char>(c);
+    string result = "";
+    for (int i = 7; i >= 0; i--) {
+        result += ((uc >> i) & 1) ? '1' : '0';
+    }
+    return result;
+}
+
+// Description:
+//    Decodes any 0/1 bit string using the current Huffman tree.
+// Parameters:
+//    bits - A string of '0' and '1' characters to decode.
+// Returns:
+//    The decoded text, or "" on failure.
+string MenuApp::decodeString(const string& bits) const {
+    if (huffmanRoot == nullptr || bits.empty()) return "";
+
+    string decoded = "";
+    TreeNode* current = huffmanRoot;
+
+    // Edge case: only one unique character in the tree.
+    if (huffmanRoot->isLeaf()) {
+        for (size_t i = 0; i < bits.size(); i++) {
+            decoded += huffmanRoot->data.character;
+        }
+        return decoded;
+    }
+
+    for (char bit : bits) {
+        if (bit == '0') current = current->left;
+        else            current = current->right;
+
+        if (current == nullptr) return "";  // invalid encoding
+
+        if (current->isLeaf()) {
+            decoded += current->data.character;
+            current = huffmanRoot;
+        }
+    }
+    return decoded;
+}
+
+//Description:
 //      Print the Huffman Tree
 //Parameters: None; reuturn: None
 void MenuApp::printHuffmanTree(TreeNode* node, int level) const {
@@ -196,44 +244,28 @@ void MenuApp::decodeText() const {
 // Returns:
 //    None.
 void MenuApp::buildFromText(const string& text) {
-    // Step 1: Store the original input text.
     originalText = text;
-
-    // Step 2: Reset the hash table for new data.
     hashTable = HashTable();
 
-    // Step 3: Free any previously built Huffman tree and reset all state.
     destroyTree(huffmanRoot);
     huffmanRoot = nullptr;
     treeBuilt = false;
     codesGenerated = false;
     encodedText = "";
-
-    // Step 4: Clear old tree/list data before building new data.
     treeList.clear();
 
-    // Step 4: Count character frequencies using Oak's HashTable.
     hashTable.countFrequencies(originalText);
-
-    // Step 5: Convert hash table entries into Freq objects.
-    vector<Freq> freqList = hashTable.getFrequencyList();
-
-    // Step 6: For each Freq object, use Benn's TreeNode code
-    // to create a single-node binary tree leaf.
-    for (Freq item : freqList) {
-        TreeNode* leaf = new TreeNode(item);
-
-        // Step 7: Insert the tree root into Benn's sorted linked list.
-        treeList.insertSorted(leaf);
-    }
-
-    // Step 8: Mark that the program now has usable data.
     dataLoaded = true;
 
-    cout << "\nData processed successfully.\n";
-    cout << "Hash table created.\n";
-    cout << "Single-node binary tree leaves created.\n";
-    cout << "Sorted linked list created.\n";
+    // Auto-build the Huffman tree and generate codes so all menu
+    // options are immediately available after loading data.
+    buildHuffmanTree();
+    if (treeBuilt) {
+        generateCodes(huffmanRoot, "");
+        codesGenerated = true;
+    }
+
+    cout << "\nData loaded. Huffman tree built. Codes generated. Ready.\n";
 }
 
 // Description:
@@ -243,18 +275,20 @@ void MenuApp::buildFromText(const string& text) {
 // Returns:
 //    None.
 void MenuApp::displayMenu() const {
-    cout << "\n========== Huffman Project Menu ==========\n";
-    cout << "1. Enter text manually\n";
-    cout << "2. Read text from file\n";
-    cout << "3. Print character frequency table\n";
-    cout << "4. Print sorted linked list of tree leaves\n";
-    cout << "5. Save original text to file\n";
-    cout << "6. Build Huffman Tree\n";
-    cout << "7. Print Huffman Tree\n";
-    cout << "8. Generate Huffman Codes\n";
-    cout << "9. Encode Text\n";
-    cout << "10. Decode Text\n";
-    cout << "0. Quit\n";
+    cout << "\n========== Huffman Encoding Program ==========\n";
+    cout << "  -- Setup --\n";
+    cout << "  1. Enter text manually\n";
+    cout << "  2. Read text from file\n";
+    cout << "  -- Menu Options --\n";
+    cout << "  3. Print character weights (frequencies)\n";
+    cout << "  4. Print Tree (Right-Root-Left, indented)\n";
+    cout << "  5. Print Huffman codes for all characters\n";
+    cout << "  6. Enter one character  - print its Huffman code\n";
+    cout << "  7. Enter a word         - print ASCII binary and Huffman code\n";
+    cout << "  8. Enter encoded string - decode and display\n";
+    cout << "  9. Encode a text file and save to another file\n";
+    cout << "  10. Decode an encoded file and save to another file\n";
+    cout << "  0. Quit\n";
     cout << "Choose an option: ";
 }
 
@@ -269,122 +303,199 @@ void MenuApp::run() {
     int choice;
 
     do {
-        // Step 1: Show the menu.
         displayMenu();
-
-        // Step 2: Get the user's menu choice.
         cin >> choice;
         cin.ignore();
 
-        // Option 1: User types text manually.
+        // Option 1: Enter text manually.
         if (choice == 1) {
             string text;
-
             cout << "Enter text: ";
             getline(cin, text);
-
             buildFromText(text);
         }
 
-        // Option 2: User reads input text from a file.
+        // Option 2: Read text from a file.
         else if (choice == 2) {
             string filename;
-
             cout << "Enter input filename: ";
             getline(cin, filename);
-
             string text = FileManager::readFile(filename);
-
             if (!text.empty()) {
                 buildFromText(text);
             }
         }
 
-        // Option 3: Print the frequency table.
+        // Option 3 [PDF #1]: Print character weights (frequencies).
         else if (choice == 3) {
             if (!dataLoaded) {
-                cout << "Please enter or read data first.\n";
+                cout << "Please load data first (option 1 or 2).\n";
             } else {
                 hashTable.printFrequencies();
             }
         }
 
-        // Option 4: Print Benn's sorted linked list.
+        // Option 4 [PDF #2]: Print Tree (Right-Root-Left, indented).
         else if (choice == 4) {
-            if (!dataLoaded) {
-                cout << "Please enter or read data first.\n";
-            } else {
-                treeList.printList();
-            }
-        }
-
-        // Option 5: Save the original text to a file.
-        else if (choice == 5) {
-            if (!dataLoaded) {
-                cout << "Please enter or read data first.\n";
-            } else {
-                string filename;
-
-                cout << "Enter output filename: ";
-                getline(cin, filename);
-
-                FileManager::writeFile(filename, originalText);
-            }
-        }
-        // Option 6: Build Huffman Tree
-        else if (choice == 6) {
-            if (!dataLoaded) {
-                cout << "Please enter or read data first.\n";
-            } else {
-                buildHuffmanTree();
-            }
-        }
-        // Option 7: Print Huffman Tree
-        else if (choice == 7) {
             if (!treeBuilt) {
-                cout << "Please build the Huffman tree first (option 6).\n";
+                cout << "Please load data first (option 1 or 2).\n";
             } else {
+                cout << "\nHuffman Tree (Right-Root-Left):\n";
                 printHuffmanTree(huffmanRoot, 0);
             }
         }
 
-        // Option 8: Generate Huffman codes and print the code table.
-        else if (choice == 8) {
-            if (!treeBuilt) {
-                cout << "Please build the Huffman tree first (option 6).\n";
+        // Option 5 [PDF #3]: Print Huffman codes for all characters.
+        else if (choice == 5) {
+            if (!codesGenerated) {
+                cout << "Please load data first (option 1 or 2).\n";
             } else {
-                generateCodes(huffmanRoot, "");
-                codesGenerated = true;
                 hashTable.printCodes();
             }
         }
 
-        // Option 9: Encode the original text into a binary string.
+        // Option 6 [PDF #4]: Enter one character, print its Huffman code.
+        else if (choice == 6) {
+            if (!codesGenerated) {
+                cout << "Please load data first (option 1 or 2).\n";
+            } else {
+                char c;
+                cout << "Enter a character: ";
+                cin.get(c);
+                cin.ignore();
+                string code = hashTable.getCode(c);
+                if (code.empty()) {
+                    cout << "Character not found in the Huffman tree.\n";
+                } else {
+                    cout << "Huffman code for '" << c << "': " << code << "\n";
+                }
+            }
+        }
+
+        // Option 7 [PDF #5]: Enter a word, print ASCII binary + Huffman code.
+        else if (choice == 7) {
+            if (!codesGenerated) {
+                cout << "Please load data first (option 1 or 2).\n";
+            } else {
+                string word;
+                cout << "Enter a word: ";
+                getline(cin, word);
+
+                cout << "\nChar\tASCII Binary\tHuffman Code\n";
+                cout << "----\t------------\t------------\n";
+                string asciiAll = "";
+                string huffAll  = "";
+                bool allFound   = true;
+
+                for (char c : word) {
+                    string ascii = toASCIIBinary(c);
+                    string code  = hashTable.getCode(c);
+                    asciiAll += ascii;
+
+                    if (c == ' ')  cout << "[sp]";
+                    else           cout << c;
+                    cout << "\t" << ascii << "\t";
+
+                    if (code.empty()) {
+                        cout << "[not in tree]\n";
+                        allFound = false;
+                    } else {
+                        cout << code << "\n";
+                        huffAll += code;
+                    }
+                }
+
+                cout << "\nFull ASCII binary : " << asciiAll << "\n";
+                if (allFound) {
+                    cout << "Full Huffman code : " << huffAll << "\n";
+                }
+            }
+        }
+
+        // Option 8 [PDF #6]: Enter an encoded string, decode and display.
+        else if (choice == 8) {
+            if (!codesGenerated) {
+                cout << "Please load data first (option 1 or 2).\n";
+            } else {
+                string bits;
+                cout << "Enter encoded binary string (0s and 1s): ";
+                getline(cin, bits);
+                string decoded = decodeString(bits);
+                if (decoded.empty()) {
+                    cout << "Could not decode: invalid bit string.\n";
+                } else {
+                    cout << "Decoded text: " << decoded << "\n";
+                }
+            }
+        }
+
+        // Option 9 [PDF #7]: Encode a text file and save to another file.
         else if (choice == 9) {
             if (!codesGenerated) {
-                cout << "Please generate Huffman codes first (option 8).\n";
+                cout << "Please load data first (option 1 or 2).\n";
             } else {
-                encodeText();
+                string inputFile;
+                cout << "Enter input text filename: ";
+                getline(cin, inputFile);
+                string text = FileManager::readFile(inputFile);
+                if (text.empty()) {
+                    // readFile already printed the error.
+                } else {
+                    string encoded = "";
+                    bool allFound  = true;
+                    for (char c : text) {
+                        string code = hashTable.getCode(c);
+                        if (code.empty()) {
+                            cout << "Error: character not in current Huffman tree.\n";
+                            allFound = false;
+                            break;
+                        }
+                        encoded += code;
+                    }
+                    if (allFound) {
+                        string outputFile;
+                        cout << "Enter output filename: ";
+                        getline(cin, outputFile);
+                        FileManager::writeFile(outputFile, encoded);
+                        cout << "Original size : " << text.size() * 8 << " bits\n";
+                        cout << "Encoded size  : " << encoded.size()  << " bits\n";
+                    }
+                }
             }
         }
 
-        // Option 10: Decode the binary string back to original text.
+        // Option 10 [PDF #8]: Decode an encoded file and save to another file.
         else if (choice == 10) {
             if (!codesGenerated) {
-                cout << "Please generate Huffman codes first (option 8).\n";
+                cout << "Please load data first (option 1 or 2).\n";
             } else {
-                decodeText();
+                string inputFile;
+                cout << "Enter encoded filename: ";
+                getline(cin, inputFile);
+                string bits = FileManager::readFile(inputFile);
+                if (bits.empty()) {
+                    // readFile already printed the error.
+                } else {
+                    string decoded = decodeString(bits);
+                    if (decoded.empty()) {
+                        cout << "Could not decode file.\n";
+                    } else {
+                        string outputFile;
+                        cout << "Enter output filename: ";
+                        getline(cin, outputFile);
+                        FileManager::writeFile(outputFile, decoded);
+                    }
+                }
             }
         }
 
-        // Option 0: Quit the program.
+        // Option 0: Quit.
         else if (choice == 0) {
             cout << "Goodbye.\n";
         }
 
-        // Invalid menu choice.
         else {
-            cout << "Invalid option.\n";
+            cout << "Invalid option. Please choose 0-10.\n";
         }
 
     } while (choice != 0);

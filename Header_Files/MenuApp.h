@@ -50,6 +50,14 @@ private:
     //    by walking the Huffman tree.
     void decodeText() const;
 
+    // Description:
+    //    Converts a character to its 8-bit ASCII binary string.
+    std::string toASCIIBinary(char c) const;
+
+    // Description:
+    //    Decodes any 0/1 bit string using the current Huffman tree.
+    std::string decodeString(const std::string& bits) const;
+
 public:
     // Description:
     //    Default constructor declaration.

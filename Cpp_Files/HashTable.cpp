@@ -166,23 +166,39 @@ void HashTable::printFrequencies() const {
     cout << "-------------------------\n";
     cout << "Char\tFrequency\n";
 
-    // Print only the occupied hash table entries.
-    for (int i = 0; i < 256; i++) {
-        if (table[i].isOccupied()) {
-            char c = table[i].getCharacter();
+    // Collect all occupied entries into a list.
+    vector<Freq> list = getFrequencyList();
+    int n = list.size();
 
-            // Display special characters clearly.
-            if (c == ' ') {
-                cout << "[space]";
-            } else if (c == '\n') {
-                cout << "[newline]";
-            } else if (c == '\t') {
-                cout << "[tab]";
-            } else {
-                cout << c;
+    // Selection sort: find the minimum frequency in the unsorted portion
+    // and swap it to the front, one pass at a time.
+    for (int i = 0; i < n - 1; i++) {
+        int minIdx = i;
+        for (int j = i + 1; j < n; j++) {
+            if (list[j].frequency < list[minIdx].frequency) {
+                minIdx = j;
             }
-
-            cout << "\t" << table[i].getFrequency() << endl;
         }
+        if (minIdx != i) {
+            Freq temp    = list[i];
+            list[i]      = list[minIdx];
+            list[minIdx] = temp;
+        }
+    }
+
+    for (int i = 0; i < n; i++) {
+        char c = list[i].character;
+
+        if (c == ' ') {
+            cout << "[space]";
+        } else if (c == '\n') {
+            cout << "[newline]";
+        } else if (c == '\t') {
+            cout << "[tab]";
+        } else {
+            cout << c;
+        }
+
+        cout << "\t" << list[i].frequency << endl;
     }
 }
