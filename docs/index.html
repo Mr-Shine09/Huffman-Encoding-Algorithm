@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huffman Encoding — Interactive Demo · CIS 22C Honors</title>
+  <meta name="description" content="Interactive Huffman encoding visualizer — type any text and watch the frequency table, Huffman tree, codes, and live compression build in real time. A browser port of a CIS 22C Honors C++ project." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>🌳 Huffman Encoding</h1>
+      <p class="tagline">Type anything below and watch the tree, codes, and compression build live.</p>
+      <p class="sub">A browser port of a <a href="https://github.com/Mr-Shine09/Huffman-Encoding-Algorithm" target="_blank" rel="noopener">CIS 22C Honors</a> C++ project · HashTable → Sorted Linked List → Binary Tree</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Input -->
+    <section class="card input-card">
+      <label for="input-text" class="card-title">1 · Enter text</label>
+      <textarea id="input-text" rows="3" spellcheck="false">Mississippi</textarea>
+      <div class="samples">
+        <span>Try:</span>
+        <button data-sample="Mississippi">Mississippi</button>
+        <button data-sample="abracadabra">abracadabra</button>
+        <button data-sample="she sells sea shells">she sells sea shells</button>
+        <button data-sample="aaaaaaaa">aaaaaaaa</button>
+      </div>
+    </section>
+
+    <div class="grid">
+      <!-- Frequencies -->
+      <section class="card">
+        <h2 class="card-title">2 · Frequencies <span id="freq-count" class="pill"></span></h2>
+        <p class="hint">Counted via a 256-slot direct-address hash table — O(1) per character.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Char</th><th>Freq</th></tr></thead>
+            <tbody id="freq-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Codes -->
+      <section class="card">
+        <h2 class="card-title">4 · Huffman codes</h2>
+        <p class="hint">Frequent characters get shorter codes. Prefix-free — no code is a prefix of another.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Char</th><th>Freq</th><th>Huffman</th><th>ASCII</th></tr></thead>
+            <tbody id="codes-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Tree -->
+    <section class="card">
+      <h2 class="card-title">3 · Huffman tree</h2>
+      <p class="hint">Greedy merges of the two lightest nodes. <span class="leaf-key">●</span> leaf · <span class="int-key">●</span> internal · edge <b>0</b> = left, <b>1</b> = right.</p>
+      <div id="tree-canvas" class="tree-canvas"></div>
+      <details class="merges">
+        <summary>Show merge steps</summary>
+        <ol id="merge-steps"></ol>
+      </details>
+    </section>
+
+    <!-- Encoded -->
+    <section class="card">
+      <h2 class="card-title">5 · Encoded output</h2>
+      <div id="stats" class="stats"></div>
+      <div id="encoded-out" class="encoded-out"></div>
+    </section>
+
+    <!-- Decode -->
+    <section class="card">
+      <h2 class="card-title">6 · Decode</h2>
+      <p class="hint">Paste a 0/1 bit string. It walks the current tree to recover text.</p>
+      <textarea id="decode-input" rows="2" spellcheck="false" placeholder="e.g. 100110011001110110111"></textarea>
+      <div class="decode-actions">
+        <button id="decode-fill" class="ghost">Use encoded output ↑</button>
+        <button id="decode-btn" class="primary">Decode →</button>
+      </div>
+      <div id="decode-out" class="decode-out"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built for <b>CIS 22C · De Anza College · Honors Section</b> — algorithm logic matches the original C++ pipeline exactly.</p>
+    <p><a href="https://github.com/Mr-Shine09/Huffman-Encoding-Algorithm" target="_blank" rel="noopener">View the source on GitHub →</a></p>
+  </footer>
+
+  <script src="huffman.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

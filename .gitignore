@@ -1,6 +1,12 @@
 # macOS
 .DS_Store
 
+# R / editor cruft
+.Rhistory
+
+# Local tooling
+.claude/
+
 # Compiled binaries
 huffman
 huffman_test
